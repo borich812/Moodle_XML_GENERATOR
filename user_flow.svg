@@ -1,0 +1,91 @@
+@echo off
+cd /d "%~dp0"
+title Moodle XML Generator - FIXED 8010
+
+echo.
+echo ============================================
+echo  Moodle XML Generator - FIXED START
+echo ============================================
+echo.
+echo This starts the NEW fixed site on port 8010.
+echo Open only this address: http://127.0.0.1:8010/
+echo.
+
+where py >nul 2>nul
+if %errorlevel%==0 (
+    set PY=py
+) else (
+    set PY=python
+)
+
+%PY% --version >nul 2>nul
+if not %errorlevel%==0 (
+    echo ERROR: Python was not found.
+    echo Install Python and enable Add Python to PATH.
+    pause
+    exit /b 1
+)
+
+if not exist venv (
+    echo Creating virtual environment...
+    %PY% -m venv venv
+    if not %errorlevel%==0 (
+        echo Could not create venv.
+        pause
+        exit /b 1
+    )
+)
+
+echo Activating virtual environment...
+call venv\Scripts\activate.bat
+
+REM Safe local start. API key is intentionally empty in public version.
+set OPENAI_API_KEY=
+set OPENAI_BASE_URL=https://api.openai.com/v1
+set DEFAULT_AI_MODEL=gpt-4.1
+set USE_DB_AI_SETTINGS=False
+
+REM Rewrite .env every start for safe demo mode.
+(
+ echo DJANGO_SECRET_KEY=local-demo-secret-change-before-deploy
+ echo DEBUG=True
+ echo ALLOWED_HOSTS=127.0.0.1,localhost
+ echo CSRF_TRUSTED_ORIGINS=http://127.0.0.1:8010,http://localhost:8010
+ echo OPENAI_API_KEY=
+ echo OPENAI_BASE_URL=https://api.openai.com/v1
+ echo DEFAULT_AI_MODEL=gpt-4.1
+ echo USE_DB_AI_SETTINGS=False
+ echo DATABASE_URL=
+) > .env
+
+echo Installing dependencies. First start can take 2-5 minutes...
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+if not %errorlevel%==0 (
+    echo.
+    echo ERROR: dependencies were not installed.
+    echo Send a screenshot of this window.
+    pause
+    exit /b 1
+)
+
+echo Applying database migrations...
+python manage.py migrate
+if not %errorlevel%==0 (
+    echo.
+    echo ERROR: database migrations failed.
+    echo Send a screenshot of this window.
+    pause
+    exit /b 1
+)
+
+echo.
+echo Done. Opening FIXED site in browser:
+echo http://127.0.0.1:8010/
+echo.
+echo IMPORTANT: Do not use http://127.0.0.1:8000/ now.
+echo IMPORTANT: Do not close this black window while using the site.
+echo.
+start "" http://127.0.0.1:8010/
+python manage.py runserver 127.0.0.1:8010
+pause

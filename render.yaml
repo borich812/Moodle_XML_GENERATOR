@@ -1,0 +1,12 @@
+KAK OTKRYT SAYT LOKALNO NA WINDOWS
+
+1. Raspakuy ZIP: right click -> Extract All / Izvlech vse.
+2. Otkroy raspakovannuyu papku moodle-xml-generator-ready.
+3. Naydi fayl START_LOCAL.bat.
+4. Dvazhdy nazhmi po START_LOCAL.bat.
+5. Podozhdi. Pervyy zapusk mozhet idti 2-5 minut.
+6. Brauzer dolzhen otkrytsya sam. Esli net, otkroy adres:
+   http://127.0.0.1:8000/
+
+Vazhno: chernoe okno ne zakryvay. Poka ono otkryto, sayt rabotaet.
+Chtoby vyklyuchit sayt, nazhmi Ctrl+C v chernom okne.

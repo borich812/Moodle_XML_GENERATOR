@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Регистрация · Moodle XML Generator{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card card">
+        <span class="badge">Новый пользователь</span>
+        <h1>Регистрация</h1>
+        <p>После регистрации генерации будут привязаны к вашей учетной записи.</p>
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            <label for="username">Логин</label>
+            <input id="username" name="username" autocomplete="username" required>
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required>
+            <button class="btn btn-full" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="auth-switch">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+</section>
+{% endblock %}

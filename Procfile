@@ -1,0 +1,9 @@
+DJANGO_SECRET_KEY=local-demo-secret-change-before-deploy
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+CSRF_TRUSTED_ORIGINS=http://127.0.0.1:8010,http://localhost:8010
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://api.openai.com/v1
+DEFAULT_AI_MODEL=gpt-4.1
+USE_DB_AI_SETTINGS=False
+DATABASE_URL=

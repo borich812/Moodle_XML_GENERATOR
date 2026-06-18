@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вход · Moodle XML Generator{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card card">
+        <span class="badge">Авторизация</span>
+        <h1>Вход</h1>
+        <p>Авторизация нужна, чтобы сохранять историю генераций в Django Admin.</p>
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            <label for="username">Логин</label>
+            <input id="username" name="username" autocomplete="username" required>
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <button class="btn btn-full" type="submit">Войти</button>
+        </form>
+        <p class="auth-switch">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+    </div>
+</section>
+{% endblock %}

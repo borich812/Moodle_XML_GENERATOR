@@ -1,0 +1,39 @@
+(function () {
+    function updateCounter(textarea) {
+        const counterId = textarea.getAttribute('data-counter');
+        if (!counterId) return;
+        const counter = document.getElementById(counterId);
+        if (counter) counter.textContent = textarea.value.length;
+    }
+
+    document.querySelectorAll('[data-counter]').forEach(function (textarea) {
+        updateCounter(textarea);
+        textarea.addEventListener('input', function () { updateCounter(textarea); });
+    });
+
+    document.querySelectorAll('[data-loading-form]').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            const button = form.querySelector('button[type="submit"]');
+            if (!button) return;
+            button.disabled = true;
+            button.dataset.originalText = button.textContent;
+            button.textContent = button.getAttribute('data-loading-text') || 'Загрузка...';
+        });
+    });
+
+    document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+        button.addEventListener('click', async function () {
+            const target = document.getElementById(button.getAttribute('data-copy-target'));
+            if (!target || !target.value.trim()) return;
+            try {
+                await navigator.clipboard.writeText(target.value);
+                const oldText = button.textContent;
+                button.textContent = 'Скопировано';
+                setTimeout(function () { button.textContent = oldText; }, 1600);
+            } catch (error) {
+                target.select();
+                document.execCommand('copy');
+            }
+        });
+    });
+}());
